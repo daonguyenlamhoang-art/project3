@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống quản lý</title>
+    <link rel="stylesheet" href="/css/register.css">
+</head>
+
+<body>
+    <div class="container">
+        <div id="register-form" class="form-box">
+            <header class="header">
+                <h1>Đăng ký tài khoản</h1>
+                <p>Đăng ký tài khoản để sử dụng dịch vụ</p>
+            </header>
+
+            <form>
+                <div class="row">
+                    <div class="input-group">
+                        <label>Họ và tên đệm</label>
+                        <input type="text" placeholder="Họ và tên đệm">
+                    </div>
+                    <div class="input-group">
+                        <label>Tên</label>
+                        <input type="text" placeholder="Tên">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="you@company.com">
+                </div>
+
+                <div class="input-group">
+                    <label>Mật khẩu</label>
+                    <input type="password" placeholder="Nhập mật khẩu">
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox">
+                        <span>Bạn đồng ý với <a href="#">chính sách và điều khoản</a></span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-submit">Đăng ký</button>
+
+                <div class="switch-link">
+                    Bạn đã có tài khoản? <a href="#" onclick="toggleForm('login')">Đăng nhập</a>
+                </div>
+            </form>
+        </div>
+
+        <div id="login-form" class="form-box hidden">
+            <header class="header">
+                <h1>Đăng nhập</h1>
+                <p>Đăng nhập tài khoản để sử dụng hệ thống quản lý.</p>
+            </header>
+
+            <form>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Nhập email của bạn">
+                </div>
+
+                <div class="input-group">
+                    <label>Mật khẩu</label>
+                    <input type="password" placeholder="Nhập mật khẩu">
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox">
+                        <span>Nhớ tài khoản</span>
+                    </label>
+                    <a href="#" class="blue-link">Quên mật khẩu?</a>
+                </div>
+
+                <button type="submit" class="btn-submit">Đăng nhập</button>
+
+                <div class="switch-link">
+                    Bạn chưa có tài khoản? <a href="#" onclick="toggleForm('register')">Đăng ký</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function toggleForm(type) {
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+
+            if (type === 'login') {
+                registerForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+            } else {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+
+</html>
